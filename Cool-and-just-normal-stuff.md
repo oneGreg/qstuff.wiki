@@ -1,0 +1,59 @@
+## read file line by line
+```
+QFile inputFile(fileName);
+if (inputFile.open(QIODevice::ReadOnly))
+{
+  QIODevice* device;
+  QTextStream in(&device);
+  QString line;
+  while (in.readLineInto(&line)) {
+  // ...
+}
+```
+## qt-c-get-json-request
+```
+// https://stackoverflow.com/questions/66016869/qt-c-get-json-request#
+
+#include <QCoreApplication>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+
+class Client: public QObject{
+public:
+    void startRequest(){
+        const QUrl json("https://www.seismicportal.eu/fdsnws/event/1/query?limit=100&format=json");
+        QNetworkRequest request;
+        request.setUrl(json);
+        request.setRawHeader("Content-Type", "application/json");
+        request.setRawHeader("Accept", "application/json");
+        QNetworkReply *reply = mNetworkManager.get(request);
+        connect(reply, &QNetworkReply::finished, this, &Client::processRequest);
+    }
+private:
+    void processRequest(){
+        QNetworkReply * reply = qobject_cast<QNetworkReply *>(sender());
+        if(!reply) return;
+
+        QJsonDocument document = QJsonDocument::fromJson(reply->readAll());
+        QJsonObject object = document.object();
+        QJsonValue type = object["type"].toString();
+        QJsonArray featuresArray = object["features"].toArray();
+        qDebug() << type << featuresArray;
+        reply->deleteLater();
+    }
+    QNetworkAccessManager mNetworkManager;
+};
+
+int main(int argc, char *argv[])
+{
+    QCoreApplication a(argc, argv);
+
+    Client client;
+    client.startRequest();
+
+    return a.exec();
+}
+```
