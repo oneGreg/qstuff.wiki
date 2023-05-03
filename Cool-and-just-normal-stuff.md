@@ -1,3 +1,22 @@
+## highlight text in table
+```
+for (int index = 0; index < model->columnCount(); index++)
+{
+    QList<QStandardItem*> foundLst = model->findItems("YourText", Qt::MatchExactly, index); 
+    int count = foundLst.count();
+    if(count>0)
+    {
+            for(int k=0; k<count; k++)
+            {
+                 QModelIndex modelIndex = model->indexFromItem(foundLst[k]);
+                 qDebug()<< "column= " << index << "row=" << modelIndex.row();
+                ((QStandardItemModel*)modelIndex.model())->item(modelIndex.row(),index)->setData(QBrush(Qt::green),Qt::BackgroundRole);
+            }
+    }
+}
+
+```
+
 ## read file line by line
 ```
 QFile inputFile(fileName);
