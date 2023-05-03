@@ -1,3 +1,15 @@
+##
+
+https://fontawesome.com/icons/categories/text-formatting
+https://fontawesome.com/icons/table-cells?f=classic&s=solid
+https://fontawesome.com/icons/table-cells-large?f=classic&s=solid
+https://fontawesome.com/icons/wrench?f=classic&s=solid
+
+https://fontawesome.com/icons/unlock?f=classic&s=solid
+https://fontawesome.com/icons/list-check?f=classic&s=solid
+
+
+
 ## highlight text in table
 ```
 for (int index = 0; index < model->columnCount(); index++)
